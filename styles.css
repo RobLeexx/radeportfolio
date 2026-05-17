@@ -150,7 +150,7 @@ a {
 }
 
 .hero {
-  padding: 6rem 0 4.5rem;
+  padding: 2rem 0 4rem;
 }
 
 .hero-layout {
@@ -385,14 +385,15 @@ a {
 }
 
 .studio-list {
-  border-top: 1px solid var(--line-dark);
+  display: grid;
+  gap: 1.5rem;
 }
 
 .studio-person {
   display: grid;
   gap: 1rem;
-  padding: 1.5rem 0;
-  border-bottom: 1px solid var(--line-dark);
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line-dark);
 }
 
 .studio-person h3,
@@ -585,12 +586,11 @@ a {
 
 @media (min-width: 760px) {
   .hero {
-    padding-top: 8rem;
-    padding-bottom: 6rem;
+    padding-top: 2.5rem;
+    padding-bottom: 5rem;
   }
 
-  .service-row,
-  .studio-person {
+  .service-row {
     grid-template-columns: 80px minmax(0, 1fr);
     align-items: start;
   }
@@ -605,6 +605,11 @@ a {
 
   .section-projects {
     padding-top: 7.5rem;
+  }
+
+  .studio-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
   }
 
   .contact-layout {
@@ -622,7 +627,7 @@ a {
   .hero-layout {
     grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
     gap: 3rem;
-    min-height: calc(100vh - 4.9rem);
+    min-height: 0;
   }
 
   .section-intro-offset {
@@ -639,17 +644,13 @@ a {
   }
 
   .studio-layout {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 4rem;
+    gap: 3rem;
   }
 
   .studio-list {
-    margin-top: 4rem;
-  }
-
-  .studio-person {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 1.5rem 2rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+    align-items: start;
   }
 
   .case-study {

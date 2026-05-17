@@ -1,0 +1,138 @@
+import { escapeHtml } from "../core/dom.js";
+
+function renderLink(link) {
+  return `<a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a>`;
+}
+
+function renderExternalLink(link) {
+  const attrs = link.external ? ' target="_blank" rel="noreferrer"' : "";
+  return `<a href="${escapeHtml(link.href)}"${attrs}>${escapeHtml(link.label)}</a>`;
+}
+
+export function renderNavigation(items) {
+  return items.map(renderLink).join("");
+}
+
+export function renderHero(data) {
+  const bullets = data.bullets
+    .map((item) => `<li>${escapeHtml(item)}</li>`)
+    .join("");
+
+  return `
+    <div class="hero-copy reveal">
+      <h1 class="hero-title">${escapeHtml(data.title)}</h1>
+      <p class="hero-text">${escapeHtml(data.description)}</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="${escapeHtml(data.primaryCta.href)}">${escapeHtml(data.primaryCta.label)}</a>
+        <a class="text-link" href="${escapeHtml(data.secondaryCta.href)}">${escapeHtml(data.secondaryCta.label)}</a>
+      </div>
+    </div>
+    <aside class="hero-aside reveal reveal-delay-1" aria-label="Resumen editorial del estudio">
+      <p>${escapeHtml(data.note)}</p>
+      <ul class="hero-list">${bullets}</ul>
+    </aside>
+  `;
+}
+
+export function renderServices(data) {
+  const items = data.items
+    .map(
+      (item, index) => `
+        <li class="service-row reveal${index ? ` reveal-delay-${Math.min(index, 5)}` : ""}">
+          <span class="service-index">${escapeHtml(item.index)}</span>
+          <div class="service-main">
+            <h3>${escapeHtml(item.title)}</h3>
+            <p>${escapeHtml(item.description)}</p>
+          </div>
+          <p class="service-note">${escapeHtml(item.note)}</p>
+        </li>
+      `
+    )
+    .join("");
+
+  return `
+    <div class="section-intro">
+      <h2>${escapeHtml(data.title)}</h2>
+      <p>${escapeHtml(data.description)}</p>
+    </div>
+    <ol class="service-list" aria-label="Líneas de servicio">${items}</ol>
+  `;
+}
+
+export function renderTeam(data) {
+  const members = data.members
+    .map(
+      (member, index) => `
+        <article class="team-card reveal${index ? ` reveal-delay-${Math.min(index, 3)}` : ""}" role="listitem">
+          <div class="team-card-head">
+            <h3>${escapeHtml(member.name)}</h3>
+            <p class="team-role">${escapeHtml(member.role)}</p>
+          </div>
+          <p class="team-bio">${escapeHtml(member.bio)}</p>
+          <p class="team-skills">${escapeHtml(member.skills)}</p>
+        </article>
+      `
+    )
+    .join("");
+
+  return `
+    <div class="section-intro section-intro-team">
+      <h2>${escapeHtml(data.title)}</h2>
+      <p>${escapeHtml(data.description)}</p>
+    </div>
+    <div class="team-grid" role="list" aria-label="Miembros del equipo">${members}</div>
+  `;
+}
+
+export function renderProjects(data) {
+  const items = data.items
+    .map(
+      (item, index) => `
+        <article class="case-study reveal${index ? ` reveal-delay-${Math.min(index, 3)}` : ""}">
+          <div class="case-copy">
+            <p class="case-label">${escapeHtml(item.label)}</p>
+            <h3>${escapeHtml(item.title)}</h3>
+            <p>${escapeHtml(item.description)}</p>
+            <ul class="case-tags" aria-label="Tecnologías y enfoque">
+              ${item.tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join("")}
+            </ul>
+            <p class="case-impact">${escapeHtml(item.impact)}</p>
+          </div>
+          <div class="case-plate" aria-hidden="true">
+            <span>${escapeHtml(item.plateLabel)}</span>
+            <strong>${escapeHtml(item.plateTitle)}</strong>
+            <p>${escapeHtml(item.plateText)}</p>
+          </div>
+        </article>
+      `
+    )
+    .join("");
+
+  return `
+    <div class="section-intro section-intro-projects">
+      <h2>${escapeHtml(data.title)}</h2>
+      <p>${escapeHtml(data.description)}</p>
+    </div>
+    <div class="case-list">${items}</div>
+  `;
+}
+
+export function renderContact(data) {
+  const links = data.links
+    .map((link) => `<li>${renderExternalLink(link)}</li>`)
+    .join("");
+
+  return `
+    <div class="contact-layout">
+      <div class="contact-copy">
+        <h2>${escapeHtml(data.title)}</h2>
+        <p>${escapeHtml(data.description)}</p>
+      </div>
+      <div class="contact-block">
+        <a class="contact-mail" href="mailto:${escapeHtml(data.email)}">${escapeHtml(data.email)}</a>
+        <p class="contact-note">${escapeHtml(data.note)}</p>
+        <ul class="contact-links" aria-label="Enlaces externos">${links}</ul>
+      </div>
+    </div>
+  `;
+}

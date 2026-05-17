@@ -1,0 +1,118 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  color: var(--paper-100);
+}
+
+.brand-mark {
+  width: 0.75rem;
+  height: 0.75rem;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: var(--muted-indigo);
+  box-shadow: 0 0 0 8px var(--muted-indigo-soft);
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.brand-note {
+  color: var(--stone-500);
+  font-size: 0.9rem;
+}
+
+.site-nav {
+  display: none;
+  gap: 1.4rem;
+  color: var(--stone-400);
+  font-size: 0.95rem;
+}
+
+.site-nav a {
+  position: relative;
+}
+
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.4rem;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease;
+}
+
+.site-nav a:hover::after,
+.site-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-sm);
+  background: var(--paper-100);
+  color: var(--graphite-950);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    background-color 220ms ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--paper-100);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.text-link::after {
+  content: "↗";
+  color: var(--muted-indigo);
+  transition: transform 220ms ease;
+}
+
+.text-link:hover::after,
+.text-link:focus-visible::after {
+  transform: translate(0.15rem, -0.1rem);
+}
+
+.service-index,
+.case-label,
+.team-skills {
+  margin: 0;
+  color: var(--muted-indigo);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 980px) {
+  .site-nav {
+    display: inline-flex;
+  }
+}

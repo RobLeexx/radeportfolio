@@ -1,0 +1,24 @@
+:root {
+  --graphite-950: #111114;
+  --graphite-900: #17171b;
+  --graphite-850: #1d1d22;
+  --paper-100: #f3eee7;
+  --paper-150: #ece4da;
+  --paper-200: #e3d8cb;
+  --stone-500: #a19a92;
+  --stone-400: #bcb4aa;
+  --ink-800: #2c2a31;
+  --ink-700: #444149;
+  --muted-indigo: #7672b8;
+  --muted-indigo-soft: rgba(118, 114, 184, 0.14);
+  --line-dark: rgba(255, 255, 255, 0.1);
+  --line-light: rgba(44, 42, 49, 0.12);
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --shell: 1240px;
+  --font-display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Manrope", "Inter", "Segoe UI", sans-serif;
+  --font-mono: "SFMono-Regular", "Consolas", "Liberation Mono", monospace;
+  --shadow-paper: 0 24px 56px rgba(17, 17, 20, 0.08);
+}

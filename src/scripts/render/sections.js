@@ -17,9 +17,28 @@ export function renderHero(data) {
   const bullets = data.bullets
     .map((item) => `<li>${escapeHtml(item)}</li>`)
     .join("");
+  const typedWords = escapeHtml(JSON.stringify(data.typedWords));
+  const typedPrefix = data.typedPrefix
+    ? `<span class="hero-typed-prefix">${escapeHtml(data.typedPrefix)}</span>`
+    : "";
 
   return `
     <div class="hero-copy reveal">
+      <p class="hero-typed-line">
+        ${typedPrefix}
+        <span
+          class="hero-typed-word"
+          data-typewriter
+          data-words='${typedWords}'
+          data-type-speed="46"
+          data-delete-speed="26"
+          data-hold="1320"
+          data-gap="180"
+          aria-hidden="true"
+        ></span>
+        <span class="hero-typed-cursor" aria-hidden="true"></span>
+        <span class="sr-only">${data.typedWords.map(escapeHtml).join(", ")}</span>
+      </p>
       <h1 class="hero-title">${escapeHtml(data.title)}</h1>
       <p class="hero-text">${escapeHtml(data.description)}</p>
       <div class="hero-actions">
@@ -51,7 +70,7 @@ export function renderServices(data) {
     .join("");
 
   return `
-    <div class="section-intro">
+    <div class="section-intro reveal">
       <h2>${escapeHtml(data.title)}</h2>
       <p>${escapeHtml(data.description)}</p>
     </div>
@@ -76,7 +95,7 @@ export function renderTeam(data) {
     .join("");
 
   return `
-    <div class="section-intro section-intro-team">
+    <div class="section-intro section-intro-team reveal">
       <h2>${escapeHtml(data.title)}</h2>
       <p>${escapeHtml(data.description)}</p>
     </div>
@@ -109,7 +128,7 @@ export function renderProjects(data) {
     .join("");
 
   return `
-    <div class="section-intro section-intro-projects">
+    <div class="section-intro section-intro-projects reveal">
       <h2>${escapeHtml(data.title)}</h2>
       <p>${escapeHtml(data.description)}</p>
     </div>
@@ -124,11 +143,11 @@ export function renderContact(data) {
 
   return `
     <div class="contact-layout">
-      <div class="contact-copy">
+      <div class="contact-copy reveal">
         <h2>${escapeHtml(data.title)}</h2>
         <p>${escapeHtml(data.description)}</p>
       </div>
-      <div class="contact-block">
+      <div class="contact-block reveal reveal-delay-1">
         <a class="contact-mail" href="mailto:${escapeHtml(data.email)}">${escapeHtml(data.email)}</a>
         <p class="contact-note">${escapeHtml(data.note)}</p>
         <ul class="contact-links" aria-label="Enlaces externos">${links}</ul>

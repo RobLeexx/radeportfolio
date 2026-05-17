@@ -6,7 +6,14 @@ export const navigation = [
 ];
 
 export const hero = {
-  title: "Diseñamos plataformas que vuelven legible la complejidad.",
+  title: "Plataformas que vuelven legible la complejidad.",
+  typedPrefix: "",
+  typedWords: [
+    "Diseñar",
+    "Desarrollar",
+    "Transformar",
+    "Automatizar",
+  ],
   description:
     "Rade acompaña a organizaciones que necesitan convertir procesos dispersos en software claro, útil y preparado para crecer. Trabajamos sobre SaaS, empleabilidad, automatización, CRM, datos e interfaces de producto.",
   primaryCta: {

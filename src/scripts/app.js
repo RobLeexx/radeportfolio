@@ -1,5 +1,7 @@
 import { contact, hero, navigation, projects, services, team } from "../data/site-content.js";
 import { mount } from "./core/dom.js";
+import { initRevealMotion } from "./motion/reveal.js";
+import { initTypewriter } from "./motion/typewriter.js";
 import {
   renderContact,
   renderHero,
@@ -15,3 +17,6 @@ mount("#services-root", renderServices(services));
 mount("#team-root", renderTeam(team));
 mount("#projects-root", renderProjects(projects));
 mount("#contact-root", renderContact(contact));
+
+initRevealMotion();
+initTypewriter();

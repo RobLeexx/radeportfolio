@@ -24,13 +24,6 @@ export const hero = {
     href: "#proyectos",
     label: "Explorar proyectos",
   },
-  note: "Un equipo compacto para plataformas que requieren criterio de producto, precisión visual e integración técnica.",
-  bullets: [
-    "Plataformas SaaS y herramientas operativas",
-    "Sistemas de empleabilidad y reclutamiento",
-    "Automatización, CRM y reporting",
-    "UX/UI, frontend y arquitectura de producto",
-  ],
 };
 
 export const services = {

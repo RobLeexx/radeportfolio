@@ -14,9 +14,6 @@ export function renderNavigation(items) {
 }
 
 export function renderHero(data) {
-  const bullets = data.bullets
-    .map((item) => `<li>${escapeHtml(item)}</li>`)
-    .join("");
   const typedWords = escapeHtml(JSON.stringify(data.typedWords));
   const typedPrefix = data.typedPrefix
     ? `<span class="hero-typed-prefix">${escapeHtml(data.typedPrefix)}</span>`
@@ -46,9 +43,23 @@ export function renderHero(data) {
         <a class="text-link" href="${escapeHtml(data.secondaryCta.href)}">${escapeHtml(data.secondaryCta.label)}</a>
       </div>
     </div>
-    <aside class="hero-aside reveal reveal-delay-1" aria-label="Resumen editorial del estudio">
-      <p>${escapeHtml(data.note)}</p>
-      <ul class="hero-list">${bullets}</ul>
+    <aside class="hero-logo-grid reveal reveal-delay-1" aria-label="Sistema visual RADE">
+      <div class="hero-logo-tile hero-logo-tile-active" aria-label="Letra R animada">
+        <svg
+          class="hero-logo-r"
+          viewBox="0 0 100 100"
+          role="img"
+          aria-label="R geométrica"
+        >
+          <line class="hero-logo-stroke hero-logo-stroke-1" x1="24" y1="78" x2="24" y2="22" pathLength="100"></line>
+          <line class="hero-logo-stroke hero-logo-stroke-2" x1="24" y1="22" x2="66" y2="22" pathLength="100"></line>
+          <line class="hero-logo-stroke hero-logo-stroke-3" x1="66" y1="22" x2="24" y2="64" pathLength="100"></line>
+          <line class="hero-logo-stroke hero-logo-stroke-4" x1="46" y1="52" x2="72" y2="78" pathLength="100"></line>
+        </svg>
+      </div>
+      <div class="hero-logo-tile" aria-hidden="true"></div>
+      <div class="hero-logo-tile" aria-hidden="true"></div>
+      <div class="hero-logo-tile" aria-hidden="true"></div>
     </aside>
   `;
 }

@@ -44,9 +44,6 @@ export function initTypewriter() {
     return;
   }
 
-  const longestWord = words.reduce((max, word) => Math.max(max, word.length), 0);
-  node.style.setProperty("--typewriter-width", `${longestWord + 0.5}ch`);
-
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (reduceMotion) {
